@@ -1,8 +1,5 @@
 #!/bin/bash
-# =============================================================================
-# 03_integrity_and_counts.sh
-# Autora: Ines Neves (IBBC 2026/27)
-#
+# 03_integrity_and_counts.sh)
 # O QUE FAZ (script adicional, complementa o 02)
 #   1. Integridade dos FASTQ brutos com md5sum:
 #        - na 1.a execucao cria 2_metadata/md5_raw.txt (checksums de referencia);
@@ -14,11 +11,10 @@
 # USO
 #   bash 03_integrity_and_counts.sh CONFIG
 #   (usa o mesmo config do 02, para contar os resultados do mesmo RUN_NAME)
-# =============================================================================
 
 set -u -o pipefail
 
-# ---- 1. Argumentos e configuracao -------------------------------------------
+# 1. Argumentos e configuracao 
 if [ $# -ne 1 ]; then
     echo "Uso: bash $0 CONFIG"
     exit 1
@@ -45,10 +41,10 @@ log_file=$PROJECT/6_logs/03_integrity_and_counts_$(date +%Y%m%d_%H%M%S).log
 log() {
     echo "[$(date '+%F %T')] $1" | tee -a "$log_file"
 }
-log "===== INICIO ====="
+log "INICIO "
 log "Comando: bash $0 $*   (utilizador $USER, servidor $(hostname))"
 
-# ---- 2. Integridade (md5sum) ------------------------------------------------
+#  2. Integridade (md5sum) 
 # md5sum calcula um valor de 32 caracteres a partir do conteudo do ficheiro.
 # Se um unico byte mudar, o valor muda. Guardar os valores e comparar mais
 # tarde mostra se os dados foram alterados ou corrompidos.
@@ -71,7 +67,7 @@ else
     fi
 fi
 
-# ---- 3. Contagem de reads ---------------------------------------------------
+#  3. Contagem de reads 
 # Num FASTQ cada read ocupa 4 linhas, por isso: reads = linhas / 4.
 # zcat descomprime para o stdout sem criar ficheiros.
 count_reads() {
@@ -113,4 +109,4 @@ if command -v column > /dev/null; then
 else
     tee -a "$log_file" < "$table"
 fi
-log "===== FIM ====="
+log "FIM "

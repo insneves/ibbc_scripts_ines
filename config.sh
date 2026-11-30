@@ -1,13 +1,11 @@
-# =============================================================================
 # config.sh  -  parametros da analise
 #
 # Este ficheiro nao se executa: e lido pelos scripts 02 e 03 com o comando
 # "source config.sh", que define estas variaveis na shell do script.
 # Para analisar outro conjunto de dados, ou repetir com outros parametros,
 # so e preciso alterar ESTE ficheiro (ou fazer uma copia com outro nome).
-# =============================================================================
 
-# ---- Projeto e dados --------------------------------------------------------
+#  Projeto e dados
 PROJECT=$HOME/Project_ibbc_ines          # pasta criada pelo 01_create_structure.sh
 RAW_DIR=$PROJECT/1_raw_data              # onde estao os FASTQ
 
@@ -17,11 +15,11 @@ RAW_DIR=$PROJECT/1_raw_data              # onde estao os FASTQ
 SUFFIX_R1=_R1.fastq.gz
 SUFFIX_R2=_R2.fastq.gz
 
-# ---- Software ---------------------------------------------------------------
+# Software 
 CONDA_ENV=tools_qc      # ambiente conda com fastqc, trimmomatic e multiqc
 THREADS=4               # numero de nucleos de CPU a usar
 
-# ---- Trimmomatic ------------------------------------------------------------
+# Trimmomatic 
 # ADAPTERS: ficheiro FASTA com as sequencias dos adaptadores (procurado dentro
 #           do ambiente conda). TruSeq3-PE.fa serve para Illumina paired-end.
 # ILLUMINACLIP  2:30:10 = erros permitidos na semente : limiar para pares
@@ -37,7 +35,7 @@ TRAILING=3
 SLIDINGWINDOW=4:20
 MINLEN=36
 
-# ---- Repeticoes -------------------------------------------------------------
+# Repeticoes 
 # Nome deste conjunto de parametros. E construido a partir dos valores acima,
 # por isso, ao mudar um parametro, os resultados vao para uma pasta nova e os
 # anteriores nao sao apagados. Ex.: SW4-20_L3_T3_M36

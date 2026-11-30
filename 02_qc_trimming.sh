@@ -1,7 +1,5 @@
 #!/bin/bash
-#
 # 02_qc_trimming.sh
-# Ines Neves (IBBC 2026/27)
 #
 # O QUE FAZ
 #   Controlo de qualidade e limpeza de amostras FASTQ paired-end:

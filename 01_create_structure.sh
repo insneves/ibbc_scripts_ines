@@ -1,7 +1,5 @@
 #!/bin/bash
-# =============================================================================
 # 01_create_structure.sh
-# Ines Neves (IBBC 2026/27)
 #
 # O QUE FAZ
 #   Cria, na home do utilizador, a estrutura de diretorios do projeto de

@@ -1,13 +1,11 @@
-=============================================================================
+
  IBBC 2026/27 - Scripts de controlo de qualidade e limpeza de FASTQ paired-end
  Autora: Ines Neves
-=============================================================================
+
 
 OBJETIVO
-  Processar amostras de sequenciacao paired-end (qualquer numero de amostras)
-  de forma reprodutivel e portavel:
-    controlo de qualidade (FastQC) -> limpeza (Trimmomatic) ->
-    controlo de qualidade dos reads limpos (FastQC) -> relatorio (MultiQC)
+  Processar amostras de sequenciacao paired-end (qualquer numero de amostras) de forma reprodutivel e portavel:
+    controlo de qualidade (FastQC) -> limpeza (Trimmomatic) -> controlo de qualidade dos reads limpos (FastQC) -> relatorio (MultiQC)
   Tudo o que e feito fica registado em ficheiros de log.
 
 FICHEIROS
@@ -19,7 +17,7 @@ FICHEIROS
   README.txt                 este ficheiro
 
 REQUISITOS
-  - bash, num servidor Linux (testado para os servidores da FCUL)
+  - bash, num servidor Linux 
   - conda com um ambiente (por omissao "tools_qc") que tenha:
         fastqc, trimmomatic, multiqc
     Criacao, se ainda nao existir:
@@ -53,7 +51,6 @@ COMO CORRER (a partir de 5_scripts)
      Para muitas amostras, correr dentro de um screen:
         screen -S qc
         bash 02_qc_trimming.sh config.sh
-        (Ctrl+A, D para sair; screen -r qc para voltar)
   4. Integridade e contagens:
         bash 03_integrity_and_counts.sh config.sh
   5. Ver os resultados: abrir os HTML de 4_data_analysis/4_multiqc/RUN_NAME/
