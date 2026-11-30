@@ -25,6 +25,7 @@
 # ${1:-valor} usa o 1.o argumento se existir; senao usa o valor por omissao.
 project_name=${1:-Project_ibbc_ines}
 project=$HOME/$project_name
+all_args="$*"        # guardar todos os argumentos para o log, antes do shift
 # shift remove o 1.o argumento; o que sobra em "$@" sao os FASTQ/diretorios.
 # (o if evita um erro do shift quando o script corre sem argumentos)
 if [ $# -gt 0 ]; then shift; fi
@@ -65,7 +66,7 @@ fi
 
 # mkdir -p cria tambem os diretorios intermedios (ex.: 4_data_analysis).
 mkdir -p "$project/6_logs"
-log "Execucao: $0 $* (utilizador $USER, servidor $(hostname))"
+log "Execucao: $0 $all_args (utilizador $USER, servidor $(hostname))"
 
 for d in "${subdirs[@]}"; do
     if [ -d "$project/$d" ]; then
